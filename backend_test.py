@@ -166,6 +166,32 @@ class ShoppingCartAPITester:
             return True
         return success
 
+    def test_me_endpoint(self):
+        """Test the new /api/me endpoint for current user info"""
+        if not self.user_token:
+            print("   Skipping - No user token")
+            return False
+
+        headers = {
+            'Content-Type': 'application/json',
+            'Authorization': f'Bearer {self.user_token}'
+        }
+
+        success, response = self.run_test(
+            "Get Current User Info (/api/me)",
+            "GET",
+            "me",
+            200,
+            headers=headers
+        )
+        
+        if success and 'id' in response:
+            print(f"   Current user ID: {response['id']}")
+            print(f"   Current user name: {response.get('name', 'N/A')}")
+            print(f"   Is admin: {response.get('is_admin', False)}")
+            return True
+        return success
+
     def test_protected_endpoint_without_token(self):
         """Test accessing protected endpoint without token"""
         success, response = self.run_test(
