@@ -214,13 +214,26 @@ async def get_products(search: Optional[str] = None):
         }).to_list(1000)
     else:
         products = await db.products.find().to_list(1000)
-    return [Product(**product) for product in products]
+    
+    # Clean ObjectIds
+    clean_products = []
+    for product in products:
+        if "_id" in product:
+            del product["_id"]
+        clean_products.append(Product(**product))
+    
+    return clean_products
 
 @api_router.get("/products/{product_id}", response_model=Product)
 async def get_product(product_id: str):
     product = await db.products.find_one({"id": product_id})
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
+    
+    # Clean ObjectId
+    if "_id" in product:
+        del product["_id"]
+    
     return Product(**product)
 
 @api_router.post("/products", response_model=Product)
