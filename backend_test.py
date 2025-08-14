@@ -372,6 +372,7 @@ def main():
         ("Get Products (After)", tester.test_get_products_after_init),
         ("User Registration", tester.test_user_registration),
         ("User Login", tester.test_user_login),
+        ("Get Current User Info (/api/me)", tester.test_me_endpoint),
         ("Admin Login", tester.test_admin_login),
         ("Protected Access (No Token)", tester.test_protected_endpoint_without_token),
         ("Cart Operations", tester.test_cart_operations),
