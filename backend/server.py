@@ -250,11 +250,19 @@ async def get_cart(current_user: dict = Depends(get_current_user)):
     # Get product details for each cart item
     cart_with_products = []
     for item in cart_items:
+        # Convert ObjectId to string if present
+        if "_id" in item:
+            del item["_id"]
+        
         product = await db.products.find_one({"id": item["product_id"]})
         if product:
+            # Convert ObjectId to string if present
+            if "_id" in product:
+                del product["_id"]
+            
             cart_with_products.append({
                 **item,
-                "product": Product(**product)
+                "product": product  # Return as dict instead of Pydantic model
             })
     
     return cart_with_products
