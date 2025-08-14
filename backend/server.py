@@ -64,7 +64,12 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     user = await db.users.find_one({"id": user_id})
     if user is None:
         raise HTTPException(status_code=401, detail="User not found")
-    return User(**user)
+    
+    # Clean ObjectId
+    if "_id" in user:
+        del user["_id"]
+    
+    return user  # Return as dict instead of Pydantic model
 
 async def get_current_admin(current_user: dict = Depends(get_current_user)):
     if not current_user.get("is_admin"):
