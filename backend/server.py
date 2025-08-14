@@ -327,10 +327,10 @@ async def add_to_cart(cart_item: CartItemCreate, current_user: dict = Depends(ge
 @api_router.put("/cart/{product_id}")
 async def update_cart_item(product_id: str, quantity: int, current_user: dict = Depends(get_current_user)):
     if quantity <= 0:
-        await db.cart_items.delete_one({"user_id": current_user.id, "product_id": product_id})
+        await db.cart_items.delete_one({"user_id": current_user["id"], "product_id": product_id})
     else:
         await db.cart_items.update_one(
-            {"user_id": current_user.id, "product_id": product_id},
+            {"user_id": current_user["id"], "product_id": product_id},
             {"$set": {"quantity": quantity}}
         )
     return {"message": "Cart updated"}
