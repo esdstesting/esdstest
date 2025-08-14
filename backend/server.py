@@ -271,7 +271,7 @@ async def delete_product(product_id: str, current_user: dict = Depends(get_curre
 # Cart endpoints
 @api_router.get("/cart")
 async def get_cart(current_user: dict = Depends(get_current_user)):
-    cart_items = await db.cart_items.find({"user_id": current_user.id}).to_list(1000)
+    cart_items = await db.cart_items.find({"user_id": current_user["id"]}).to_list(1000)
     
     # Get product details for each cart item
     cart_with_products = []
