@@ -378,7 +378,7 @@ async def create_order(current_user: dict = Depends(get_current_user)):
 
 @api_router.get("/orders")
 async def get_user_orders(current_user: dict = Depends(get_current_user)):
-    orders = await db.orders.find({"user_id": current_user.id}).to_list(1000)
+    orders = await db.orders.find({"user_id": current_user["id"]}).to_list(1000)
     
     # Get order items for each order
     orders_with_items = []
