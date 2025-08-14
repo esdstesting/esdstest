@@ -337,7 +337,7 @@ async def update_cart_item(product_id: str, quantity: int, current_user: dict = 
 
 @api_router.delete("/cart/{product_id}")
 async def remove_from_cart(product_id: str, current_user: dict = Depends(get_current_user)):
-    result = await db.cart_items.delete_one({"user_id": current_user.id, "product_id": product_id})
+    result = await db.cart_items.delete_one({"user_id": current_user["id"], "product_id": product_id})
     if result.deleted_count == 0:
         raise HTTPException(status_code=404, detail="Item not found in cart")
     return {"message": "Item removed from cart"}
