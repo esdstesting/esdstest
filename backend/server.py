@@ -247,7 +247,7 @@ async def create_product(product_data: ProductCreate, current_user: dict = Depen
 
 @api_router.put("/products/{product_id}", response_model=Product)
 async def update_product(product_id: str, product_data: ProductCreate, current_user: dict = Depends(get_current_user)):
-    if not current_user.is_admin:
+    if not current_user.get("is_admin"):
         raise HTTPException(status_code=403, detail="Admin access required")
     
     product = await db.products.find_one({"id": product_id})
