@@ -470,7 +470,7 @@ async def get_all_orders(current_user: dict = Depends(get_current_user)):
 
 @api_router.put("/admin/orders/{order_id}/status")
 async def update_order_status(order_id: str, status: str, current_user: dict = Depends(get_current_user)):
-    if not current_user.is_admin:
+    if not current_user.get("is_admin"):
         raise HTTPException(status_code=403, detail="Admin access required")
     
     if status not in ["pending", "shipped", "delivered"]:
