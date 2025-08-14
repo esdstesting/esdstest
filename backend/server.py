@@ -416,7 +416,7 @@ async def get_user_orders(current_user: dict = Depends(get_current_user)):
 # Admin endpoints
 @api_router.get("/admin/orders")
 async def get_all_orders(current_user: dict = Depends(get_current_user)):
-    if not current_user.is_admin:
+    if not current_user.get("is_admin"):
         raise HTTPException(status_code=403, detail="Admin access required")
     
     orders = await db.orders.find().to_list(1000)
