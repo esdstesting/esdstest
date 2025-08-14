@@ -302,7 +302,7 @@ async def add_to_cart(cart_item: CartItemCreate, current_user: dict = Depends(ge
     
     # Check if item already in cart
     existing_item = await db.cart_items.find_one({
-        "user_id": current_user.id,
+        "user_id": current_user["id"],
         "product_id": cart_item.product_id
     })
     
@@ -310,13 +310,13 @@ async def add_to_cart(cart_item: CartItemCreate, current_user: dict = Depends(ge
         # Update quantity
         new_quantity = existing_item["quantity"] + cart_item.quantity
         await db.cart_items.update_one(
-            {"user_id": current_user.id, "product_id": cart_item.product_id},
+            {"user_id": current_user["id"], "product_id": cart_item.product_id},
             {"$set": {"quantity": new_quantity}}
         )
     else:
         # Add new item
         new_cart_item = CartItem(
-            user_id=current_user.id,
+            user_id=current_user["id"],
             product_id=cart_item.product_id,
             quantity=cart_item.quantity
         )
