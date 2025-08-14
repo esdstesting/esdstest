@@ -260,7 +260,7 @@ async def update_product(product_id: str, product_data: ProductCreate, current_u
 
 @api_router.delete("/products/{product_id}")
 async def delete_product(product_id: str, current_user: dict = Depends(get_current_user)):
-    if not current_user.is_admin:
+    if not current_user.get("is_admin"):
         raise HTTPException(status_code=403, detail="Admin access required")
     
     result = await db.products.delete_one({"id": product_id})
