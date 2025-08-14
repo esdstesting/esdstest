@@ -346,13 +346,13 @@ async def remove_from_cart(product_id: str, current_user: dict = Depends(get_cur
 @api_router.post("/orders")
 async def create_order(current_user: dict = Depends(get_current_user)):
     # Get cart items
-    cart_items = await db.cart_items.find({"user_id": current_user.id}).to_list(1000)
+    cart_items = await db.cart_items.find({"user_id": current_user["id"]}).to_list(1000)
     if not cart_items:
         raise HTTPException(status_code=400, detail="Cart is empty")
     
     # Calculate total and create order
     total = 0
-    order = Order(user_id=current_user.id, total=0)
+    order = Order(user_id=current_user["id"], total=0)
     await db.orders.insert_one(order.dict())
     
     # Create order items
