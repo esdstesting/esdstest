@@ -914,17 +914,17 @@ function App() {
 
   const verifyToken = async (token) => {
     try {
-      const response = await axios.get(`${API}/cart`, {
+      const response = await axios.get(`${API}/me`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      // If successful, get user info from token
-      const payload = JSON.parse(atob(token.split('.')[1]));
-      const userResponse = await axios.get(`${API}/products`); // Just to verify token is valid
       
-      // For now, we'll assume token is valid and set basic user info
-      // In a real app, you'd have an endpoint to get current user
-      setUser({ id: payload.sub, name: 'User', email: 'user@example.com', is_admin: false });
-      setCartCount(response.data.length);
+      setUser(response.data);
+      
+      // Get cart count
+      const cartResponse = await axios.get(`${API}/cart`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      setCartCount(cartResponse.data.length);
     } catch (error) {
       localStorage.removeItem('token');
     }
