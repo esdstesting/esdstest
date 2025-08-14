@@ -372,7 +372,7 @@ async def create_order(current_user: dict = Depends(get_current_user)):
     await db.orders.update_one({"id": order.id}, {"$set": {"total": total}})
     
     # Clear cart
-    await db.cart_items.delete_many({"user_id": current_user.id})
+    await db.cart_items.delete_many({"user_id": current_user["id"]})
     
     return {"message": "Order created successfully", "order_id": order.id}
 
