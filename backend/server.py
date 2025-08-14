@@ -357,15 +357,27 @@ async def get_user_orders(current_user: dict = Depends(get_current_user)):
     # Get order items for each order
     orders_with_items = []
     for order in orders:
+        # Clean ObjectId
+        if "_id" in order:
+            del order["_id"]
+            
         order_items = await db.order_items.find({"order_id": order["id"]}).to_list(1000)
         order_items_with_products = []
         
         for item in order_items:
+            # Clean ObjectId
+            if "_id" in item:
+                del item["_id"]
+                
             product = await db.products.find_one({"id": item["product_id"]})
             if product:
+                # Clean ObjectId
+                if "_id" in product:
+                    del product["_id"]
+                    
                 order_items_with_products.append({
                     **item,
-                    "product": Product(**product)
+                    "product": product  # Return as dict instead of Pydantic model
                 })
         
         orders_with_items.append({
